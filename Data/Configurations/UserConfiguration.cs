@@ -8,7 +8,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 {
     public void Configure(EntityTypeBuilder<User> builder)
     {
-        builder.ToTable("Users", table=>
+        builder.ToTable("User", table=>
         {
             table.HasCheckConstraint(
                 "CK_Users_DateOfBirth",
