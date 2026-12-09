@@ -10,10 +10,10 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
     {
         builder.ToTable("category");
 
-        builder.HasKey(p=>p.Id);
+        builder.HasKey(c=>c.Id);
 
-        builder.Property(p=>p.Id).HasColumnName("Id");
+        builder.Property(c=>c.Id).HasColumnName("id");
 
-        builder.Property(p=>p.Name).HasColumnName("CategoryName");
+        builder.Property(c=>c.Name).HasColumnName("category_name");
     }
 }

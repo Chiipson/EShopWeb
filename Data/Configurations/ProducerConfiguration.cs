@@ -8,12 +8,12 @@ public class ProducerConfiguration : IEntityTypeConfiguration<Producer>
 {
     public void Configure(EntityTypeBuilder<Producer> builder)
     {
-        builder.ToTable("Producer");
+        builder.ToTable("producer");
 
         builder.HasKey(p=>p.Id);
 
-        builder.Property(p=>p.Id).HasColumnName("Id");
+        builder.Property(p=>p.Id).HasColumnName("id");
 
-        builder.Property(p=>p.Name).HasColumnName("ProductName");
+        builder.Property(p=>p.Name).HasColumnName("product_name");
     }
 }

@@ -8,7 +8,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 {
     public void Configure(EntityTypeBuilder<User> builder)
     {
-        builder.ToTable("User", table=>
+        builder.ToTable("user", table=>
         {
             table.HasCheckConstraint(
                 "CK_Users_DateOfBirth",
@@ -18,37 +18,37 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.HasKey(u=>u.Id);
 
-        builder.Property(u=>u.Id).HasColumnName("Id");
+        builder.Property(u=>u.Id).HasColumnName("id");
 
         builder.Property(u=>u.Email)
-            .HasColumnName("EmailAdress")
+            .HasColumnName("email_adress")
             .HasMaxLength(254)
             .IsRequired();
         
         builder.Property(u=>u.PasswordHash)
-            .HasColumnName("HashedPassword")
+            .HasColumnName("password_hash")
             .HasColumnType("text")
             .IsRequired();
 
         builder.OwnsOne(u=>u.UserInfo, info=>
         {
             info.Property(i=>i.Name)
-                .HasColumnName("Username")
+                .HasColumnName("user_name")
                 .HasMaxLength(30)
                 .IsRequired();
 
             info.Property(i=>i.Surname)
-                .HasColumnName("UserSurname")
+                .HasColumnName("user_surname")
                 .HasMaxLength(40)
                 .IsRequired();
 
             info.Property(i=>i.TelephoneNumber)
-                .HasColumnName("Telephone")
+                .HasColumnName("telephone")
                 .HasMaxLength(20)
                 .IsRequired(false);
 
             info.Property(i=>i.DateOfBirth)
-                .HasColumnName("DateOfBirth")
+                .HasColumnName("date_of_birth")
                 .IsRequired(false);
         });
     }
