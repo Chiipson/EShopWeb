@@ -12,7 +12,8 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 
         builder.HasKey(c=>c.Id);
 
-        builder.Property(c=>c.Id).HasColumnName("id");
+        builder.Property(c=>c.Id)
+            .HasColumnName("id");
 
         builder.Property(c=>c.Name)
             .HasColumnName("category_name")

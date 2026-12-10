@@ -13,7 +13,8 @@ public class CartConfiguration : IEntityTypeConfiguration<Cart>
 
         builder.HasKey(c=>c.Id);
 
-        builder.Property(c=> c.Id).HasColumnName("id");
+        builder.Property(c=> c.Id)
+            .HasColumnName("id");
 
         builder.Property(c=>c.CartStatus)
             .HasColumnName("cart_status")

@@ -8,11 +8,18 @@ public class CartItemConfiguration : IEntityTypeConfiguration<CartItem>
 {
     public void Configure(EntityTypeBuilder<CartItem> builder)
     {
-        builder.ToTable("cart_item");
+        builder.ToTable("cart_item", table =>
+        {
+            table.HasCheckConstraint(
+                "ck_cart_item_quantity_non_negative",
+                "quantity >= 0"
+            );
+        });
 
         builder.HasKey(ci=>ci.Id);
 
-        builder.Property(ci=>ci.Id).HasColumnName("id");
+        builder.Property(ci=>ci.Id)
+            .HasColumnName("id");
 
         builder.Property(ci=>ci.Quantity)
             .HasColumnName("quantity")

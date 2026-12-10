@@ -11,14 +11,15 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.ToTable("user", table=>
         {
             table.HasCheckConstraint(
-                "CK_Users_date_of_birth",
-                "\"date_of_birth\" IS NULL OR \"date_of_birth\" <= CURRENT_DATE"
+                "ck_user_date_of_birth",
+                "date_of_birth IS NULL OR date_of_birth <= CURRENT_DATE"
             );
         });
 
         builder.HasKey(u=>u.Id);
 
-        builder.Property(u=>u.Id).HasColumnName("id");
+        builder.Property(u=>u.Id)
+            .HasColumnName("id");
 
         builder.Property(u=>u.Email)
             .HasColumnName("email_adress")

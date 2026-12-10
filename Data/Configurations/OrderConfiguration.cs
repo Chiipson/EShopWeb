@@ -9,11 +9,18 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 {
     public void Configure(EntityTypeBuilder<Order> builder)
     {
-        builder.ToTable("order");
+        builder.ToTable("order", table =>
+        {
+            table.HasCheckConstraint(
+                "ck_order_order_price_non_negative",
+                "order_price >= 0"
+            );
+        });
 
         builder.HasKey(o=>o.Id);
 
-        builder.Property(o=>o.Id).HasColumnName("id");
+        builder.Property(o=>o.Id)
+            .HasColumnName("id");
 
         builder.Property(o=>o.Price)
             .HasColumnName("order_price")
