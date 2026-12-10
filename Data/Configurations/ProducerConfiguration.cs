@@ -14,6 +14,8 @@ public class ProducerConfiguration : IEntityTypeConfiguration<Producer>
 
         builder.Property(p=>p.Id).HasColumnName("id");
 
-        builder.Property(p=>p.Name).HasColumnName("product_name");
+        builder.Property(p=>p.Name)
+            .HasColumnName("product_name")
+            .IsRequired();
     }
 }

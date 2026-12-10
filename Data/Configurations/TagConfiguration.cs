@@ -14,6 +14,8 @@ public class TagConfiguration : IEntityTypeConfiguration<Tag>
 
         builder.Property(t=>t.Id).HasColumnName("id");
 
-        builder.Property(t=>t.Name).HasColumnName("tag_name");
+        builder.Property(t=>t.Name)
+            .HasColumnName("tag_name")
+            .IsRequired();
     }
 }
