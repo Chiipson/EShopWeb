@@ -11,8 +11,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.ToTable("user", table=>
         {
             table.HasCheckConstraint(
-                "CK_Users_DateOfBirth",
-                "\"DateOfBirth\" IS NULL OR \"DateOfBirth\" <= CURRENT_DATE"
+                "CK_Users_date_of_birth",
+                "\"date_of_birth\" IS NULL OR \"date_of_birth\" <= CURRENT_DATE"
             );
         });
 
