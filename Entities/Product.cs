@@ -10,4 +10,6 @@ public class Product
     public Guid CategoryId {get;set;}
     public Category Category {get;set;} = null!;
     public ICollection<Tag> Tags {get;set;} = new List<Tag>();
+    public ICollection<OrderItem> OrderItems {get;set;} = new List<OrderItem>();
+    public ICollection<CartItem> CartItems {get;set;} = new List<CartItem>();
 }
