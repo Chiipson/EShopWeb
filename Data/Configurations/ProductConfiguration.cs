@@ -34,5 +34,4 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.HasMany(p=>p.Tags)
             .WithMany(t=>t.Products);
     }
-
 }
